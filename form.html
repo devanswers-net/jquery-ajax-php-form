@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>jQuery AJAX form</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<form id="contact-form">
+  <label for="name">Name:</label>
+  <input id="name" name="name" type="text" value="">
+  <label for="message">Message:</label>
+  <input id="message" name="message" type="text" value="">
+  <input type="submit" value="Send">
+</form>
+<p id="response"></p>
+
+<script>
+// Source: https://devanswers.net/jquery-ajax-form-example/
+$(function() {
+  $("#contact-form").on("submit", function(event) {
+    // Stop the browser's own full-page submission
+    event.preventDefault();
+
+    var $form = $(this);
+    var $inputs = $form.find("input, select, button, textarea");
+
+    // Serialize first: disabled fields are not serialized
+    var serialized = $form.serialize();
+    $inputs.prop("disabled", true);
+
+    $.ajax({
+      url: "form.php",
+      method: "POST",
+      data: serialized
+    })
+    .done(function(response) {
+      $("#response").text(response);
+    })
+    .fail(function(jqXHR, textStatus, errorThrown) {
+      $("#response").text("Request failed: " + textStatus + " " + errorThrown);
+    })
+    .always(function() {
+      $inputs.prop("disabled", false);
+    });
+  });
+});
+</script>
+
+</body>
+</html>
